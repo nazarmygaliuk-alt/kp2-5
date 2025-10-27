@@ -1,0 +1,4 @@
+.sidebar li.active {
+  background-color: #bfdbfe;
+  font-weight: bold;
+}
