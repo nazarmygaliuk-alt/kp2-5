@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <title>Matrix Chat</title>
 
-  <!-- Підключаємо бібліотеки -->
+  <!-- Tailwind через CDN (можна залишити, або зберегти локально пізніше) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 
-  <!-- Підключаємо JS-компоненти -->
+  <!-- Локальні JS-компоненти -->
   <script src="./login/login.js"></script>
   <script src="./sidebar/sidebar.js"></script>
 
-  <!-- Підключаємо стилі -->
+  <!-- Локальні стилі -->
   <link rel="stylesheet" href="./login/login.css">
   <link rel="stylesheet" href="./sidebar/sidebar.css">
   <link rel="stylesheet" href="./styles.css">
@@ -30,20 +30,25 @@
     </div>
   </div>
 
-  <!-- Завантаження HTML-компонентів -->
   <script>
+    // Використовуємо Node.js модулі у Electron
+    const fs = require('fs');
+    const path = require('path');
+
     document.addEventListener('DOMContentLoaded', () => {
       // login.html
-      fetch('./login/login.html')
-        .then(r => r.text())
-        .then(html => { document.getElementById('login-container').innerHTML = html })
-        .catch(e => console.error('Error loading login:', e));
+      const loginPath = path.join(__dirname, 'login', 'login.html');
+      fs.readFile(loginPath, 'utf-8', (err, data) => {
+        if (!err) document.getElementById('login-container').innerHTML = data;
+        else console.error('Error loading login.html:', err);
+      });
 
       // sidebar.html
-      fetch('./sidebar/sidebar.html')
-        .then(r => r.text())
-        .then(html => { document.getElementById('sidebar-container').innerHTML = html })
-        .catch(e => console.error('Error loading sidebar:', e));
+      const sidebarPath = path.join(__dirname, 'sidebar', 'sidebar.html');
+      fs.readFile(sidebarPath, 'utf-8', (err, data) => {
+        if (!err) document.getElementById('sidebar-container').innerHTML = data;
+        else console.error('Error loading sidebar.html:', err);
+      });
     });
 
     function chatApp() {
